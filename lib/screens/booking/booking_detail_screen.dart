@@ -6,6 +6,7 @@ import 'package:booking_futsal/models/booking_model.dart';
 import 'package:booking_futsal/providers/booking_provider.dart';
 import 'package:booking_futsal/screens/booking/booking_form_screen.dart';
 import 'package:booking_futsal/services/booking_service.dart';
+import 'package:booking_futsal/services/whatsapp_service.dart';
 import 'package:booking_futsal/widgets/app_button.dart';
 import 'package:booking_futsal/widgets/app_card.dart';
 import 'package:booking_futsal/widgets/app_text_field.dart';
@@ -176,6 +177,14 @@ class BookingDetailScreen extends ConsumerWidget {
                       const SizedBox(height: AppSpacing.md),
                     ],
                     SecondaryButton(
+                      label: 'Kirim Konfirmasi WhatsApp',
+                      icon: Icons.chat_outlined,
+                      borderColor: AppColors.success,
+                      foregroundColor: AppColors.success,
+                      onPressed: () => _sendWhatsAppConfirmation(context, booking),
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    SecondaryButton(
                       label: 'Edit Booking',
                       icon: Icons.edit_outlined,
                       onPressed: () => context.push(
@@ -209,6 +218,34 @@ class BookingDetailScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _sendWhatsAppConfirmation(
+    BuildContext context,
+    BookingModel booking,
+  ) async {
+    try {
+      final launched = await launchBookingConfirmationWhatsApp(booking);
+      if (!launched && context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            backgroundColor: AppColors.danger,
+            content: Text(
+              'Tidak dapat membuka WhatsApp. Pastikan WhatsApp atau browser terpasang.',
+            ),
+          ),
+        );
+      }
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            backgroundColor: AppColors.danger,
+            content: Text('Gagal mengirim konfirmasi WhatsApp: $e'),
+          ),
+        );
+      }
+    }
   }
 
   Future<void> _showPaymentDialog(

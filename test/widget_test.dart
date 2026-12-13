@@ -153,6 +153,8 @@ void main() {
 
     await tester.pumpAndSettle();
 
+    expect(find.text('Kirim Konfirmasi WhatsApp'), findsOneWidget);
+
     await tester.tap(find.text('Catat Pembayaran'));
     await tester.pumpAndSettle();
 
