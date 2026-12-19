@@ -30,14 +30,20 @@ Aplikasi manajemen booking lapangan futsal berbasis Flutter dengan penyimpanan l
    ```
 
 ## Screenshot
-1. **Dashboard**  
-   `<!-- Tambahkan screenshot Dashboard di sini -->`
+1. **Dashboard**
+  ![Dashboard](dashboard.png)
 
-2. **Jadwal Lapangan**  
-   `<!-- Tambahkan screenshot Jadwal Lapangan di sini -->`
+2. **Create Booking**
+  ![Create Booking](create_booking.png)
 
-3. **Form & Detail Booking**  
-   `<!-- Tambahkan screenshot Form / Detail Booking di sini -->`
+3. **Detail Booking**
+  ![Detail Booking](detail_booking.png)
 
-4. **Riwayat & Kelola Lapangan**  
-   `<!-- Tambahkan screenshot Riwayat / Kelola Lapangan di sini -->`
+4. **Jadwal**
+  ![Jadwal](jadwal.png)
+
+5 **Kelola Lapangan**
+  ![Kelola Lapangan](kelola_lapangan.png)
+
+6. **Riwayat**
+  ![Riwayat](riwayat.png)
